@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.dormitory.mapper.StudentMapper">
+    <select id="login" resultType="com.example.dormitory.entity.Student">
+        select * from student where student_id = #{studentId} and name = #{name}
+    </select>
+    <select id="selectRoommates" resultType="com.example.dormitory.entity.Student">
+        select * from student where dorm_number = #{dormNumber}
+    </select>
+    <update id="updateDormInfo">
+        update student set dorm_number = #{dormNum},bed_number = #{bed} where student_id = #{stuId}
+    </update>
+    <update id="updateStudent">
+        update student set college=#{college},major=#{major},class_name=#{className},gender=#{gender}
+        where student_id = #{studentId}
+    </update>
+    <select id="selectByClassGender" resultType="com.example.dormitory.entity.Student">
+        select * from student where college = #{college} and major = #{major}
+        and class_name = #{className} and gender = #{gender}
+    </select>
+    <update id="updateQuestionnaireStatus">
+        update student set has_questionnaire = #{status} where student_id = #{studentId}
+    </update>
+    <select id="selectAllByGender" resultType="com.example.dormitory.entity.Student">
+        select * from student where gender = #{gender}
+    </select>
+    <update id="clearAllDorm">
+        update student set dorm_number = null,bed_number = null
+    </update>
+</mapper>

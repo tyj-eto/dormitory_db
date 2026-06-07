@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>学生中心</title>
+    <style>
+        body{background:#f5f6f8;padding:30px;margin:0;}
+        .box{background:#fff;padding:25px;border-radius:10px;margin-bottom:20px;}
+        h3{margin-bottom:15px;color:#333;}
+        p{margin:6px 0;color:#555;}
+        input{padding:8px;margin:5px;border:1px solid #ddd;border-radius:4px;}
+        button{padding:8px 15px;background:#409eff;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+        table{width:100%;border-collapse:collapse;margin-top:10px;}
+        th,td{border:1px solid #ddd;padding:8px;text-align:center;font-size:14px;}
+        th{background:#f8f9fa;}
+
+        /* 返回首页按钮样式 */
+        .home-btn {
+            background: #95a5a6;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h3>我的个人信息
+        <!-- 返回首页按钮 -->
+        <button class="home-btn" onclick="goHome()">返回首页</button>
+    </h3>
+    <div id="infoBox"></div>
+</div>
+
+<div class="box">
+    <h3>我的舍友</h3>
+    <div id="roomBox"></div>
+</div>
+
+<div class="box">
+    <h3>住宿匹配问卷</h3>
+    <p>填写问卷，即可参与第二层生活习惯智能宿舍匹配</p>
+    <a href="/questionnaire.html"><button>前往填写问卷</button></a>
+</div>
+
+<div class="box">
+    <h3>申请换寝</h3>
+    <div>
+        <input type="text" id="oldDorm" placeholder="原宿舍">
+        <input type="text" id="tarDorm" placeholder="目标宿舍">
+        <input type="text" id="reason" placeholder="申请原因">
+        <button onclick="applySwap()">提交申请</button>
+    </div>
+    <h4 style="margin-top:15px">我的换寝记录</h4>
+    <div id="swapBox"></div>
+</div>
+
+<script>
+    // 返回首页
+    function goHome() {
+        window.location.href = "/";
+    }
+
+    // 个人信息
+    (async function(){
+        let res = await fetch("/api/student/info");
+        let stu = await res.json();
+        let html = `
+        <p>学号：${stu.studentId || ""}</p>
+        <p>姓名：${stu.name || ""}</p>
+        <p>学院：${stu.college||"未分配"}</p>
+        <p>专业：${stu.major||"未分配"}</p>
+        <p>班级：${stu.className||"未分配"}</p>
+        <p>当前宿舍：${stu.dormNumber||"暂未分配宿舍"}</p>
+    `;
+        document.getElementById("infoBox").innerHTML = html;
+    })();
+
+    // 舍友列表
+    (async function(){
+        let list = await (await fetch("/api/student/roommates")).json();
+        if(list.length === 0){
+            document.getElementById("roomBox").innerHTML = "<p>暂无舍友/暂未分配宿舍</p>";
+            return;
+        }
+        let table = "<table><tr><th>姓名</th><th>班级</th></tr>";
+        list.forEach(item=>{
+            table += `<tr><td>${item.name}</td><td>${item.className}</td></tr>`;
+        });
+        table += "</table>";
+        document.getElementById("roomBox").innerHTML = table;
+    })();
+
+    // 提交换寝申请
+    async function applySwap(){
+        let data = {
+            oldDorm:document.getElementById("oldDorm").value,
+            targetDorm:document.getElementById("tarDorm").value,
+            reason:document.getElementById("reason").value
+        };
+        await fetch("/api/student/swap/apply",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(data)
+        });
+        loadSwapRecord();
+    }
+
+    // 加载换寝记录
+    async function loadSwapRecord(){
+        let list = await (await fetch("/api/student/swap/my")).json();
+        if(list.length === 0){
+            document.getElementById("swapBox").innerHTML = "<p>暂无换寝申请记录</p>";
+            return;
+        }
+        let table = "<table><tr><th>原宿舍</th><th>目标宿舍</th><th>申请状态</th></tr>";
+        list.forEach(item=>{
+            let status = item.status==="pending"?"待审核":item.status==="pass"?"已通过":"已驳回";
+            table += `<tr><td>${item.oldDorm}</td><td>${item.targetDorm}</td><td>${status}</td></tr>`;
+        });
+        table += "</table>";
+        document.getElementById("swapBox").innerHTML = table;
+    }
+    loadSwapRecord();
+</script>
+</body>
+</html>

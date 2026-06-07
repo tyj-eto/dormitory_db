@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员后台</title>
+    <style>
+        body{background:#f5f6f8;margin:0;padding:30px;}
+        .wrap{max-width:1200px;margin:0 auto;background:#fff;padding:30px;border-radius:10px;}
+        h2{margin-bottom:20px;color:#333;}
+        hr{margin:20px 0;}
+        .btn{padding:12px 20px;margin:8px;border:none;border-radius:6px;color:#fff;cursor:pointer;font-size:15px;}
+        .b1{background:#409eff;}
+        .b2{background:#9b59b6;}
+        .b3{background:#67c23a;}
+        .b-home{background:#e6a23c;} /* 返回首页按钮 */
+        table{width:100%;border-collapse:collapse;margin-top:30px;}
+        th,td{border:1px solid #eee;padding:12px;text-align:center;font-size:14px;}
+        th{background:#f8f9fa;}
+        .pass{color:green;cursor:pointer;margin:0 5px;}
+        .rej{color:red;cursor:pointer;margin:0 5px;}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h2>管理员 · 三层递进式宿舍分配管理</h2>
+    <hr>
+    <div>
+        <button class="btn b1" id="btnFirst">第一步：第一层基础分配</button>
+        <button class="btn b2" id="btnSecond">第二步：第二层问卷智能匹配</button>
+        <button class="btn b3" id="btnPublish">第三步：发布最终宿舍结果</button>
+        <button class="btn b-home" id="btnHome">返回首页</button> <!-- 这里加了返回首页 -->
+    </div>
+
+    <h3 style="margin-top:30px">换寝申请审核</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>学生姓名</th>
+            <th>原宿舍</th>
+            <th>目标宿舍</th>
+            <th>申请原因</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    // 返回首页
+    document.getElementById("btnHome").onclick = ()=>{
+        window.location.href = "/";
+    };
+
+    // 第一层
+    document.getElementById("btnFirst").onclick = async ()=>{
+        let d = await (await fetch("/admin/api/first",{method:"POST"})).json();
+        alert(d.msg);
+    }
+    // 第二层
+    document.getElementById("btnSecond").onclick = async ()=>{
+        let d = await (await fetch("/admin/api/second",{method:"POST"})).json();
+        alert(d.msg);
+    }
+    // 第三层
+    document.getElementById("btnPublish").onclick = async ()=>{
+        let d = await (await fetch("/admin/api/publish",{method:"POST"})).json();
+        alert(d.msg);
+    }
+
+    // 加载换寝列表
+    async function loadSwap(){
+        let list = await (await fetch("/admin/api/swap/list")).json();
+        let html = "";
+        if(list.length === 0){
+            html = "<tr><td colspan='7'>暂无换寝申请</td></tr>";
+        }else{
+            list.forEach(item=>{
+                let statusTxt = item.status==="pending"?"待审核":item.status==="pass"?"已通过":"已驳回";
+                html += `<tr>
+                <td>${item.id}</td>
+                <td>${item.studentName}</td>
+                <td>${item.oldDorm}</td>
+                <td>${item.targetDorm}</td>
+                <td>${item.reason}</td>
+                <td>${statusTxt}</td>
+                <td>
+                    <span class="pass" onclick="audit(${item.id},'pass')">通过</span>
+                    <span class="rej" onclick="audit(${item.id},'reject')">驳回</span>
+                </td>
+            </tr>`;
+            });
+        }
+        document.getElementById("tableBody").innerHTML = html;
+    }
+
+    // 审核操作
+    async function audit(id,status){
+        await fetch("/admin/api/swap/audit",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({id,status})
+        });
+        loadSwap();
+    }
+    loadSwap();
+</script>
+</body>
+</html>

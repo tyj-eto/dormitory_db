@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.dormitory.mapper.SwapRequestMapper">
+    <insert id="insertSwapRequest">
+        insert into swap_request
+        (student_id,student_name,old_dorm,target_dorm,reason,status)
+        values (#{studentId},#{studentName},#{oldDorm},#{targetDorm},#{reason},#{status})
+    </insert>
+    <select id="selectByStudentId" resultType="com.example.dormitory.entity.SwapRequest">
+        select * from swap_request where student_id = #{studentId} order by create_time desc
+    </select>
+    <select id="selectAll" resultType="com.example.dormitory.entity.SwapRequest">
+        select * from swap_request order by create_time desc
+    </select>
+    <update id="updateStatus">
+        update swap_request set status = #{status} where id = #{id}
+    </update>
+</mapper>

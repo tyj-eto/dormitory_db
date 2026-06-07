@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>宿舍生活习惯调研问卷</title>
+    <style>
+        body{background:#f5f6f8;padding:40px;margin:0;}
+        .wrap{max-width:900px;margin:0 auto;background:#fff;padding:30px;border-radius:10px;}
+        h2{text-align:center;margin-bottom:30px;color:#333;}
+        .q-item{margin:20px 0;padding-bottom:10px;border-bottom:1px solid #f0f0f0;}
+        p{font-weight:bold;margin-bottom:10px;}
+        label{margin-right:15px;cursor:pointer;}
+        button{width:100%;padding:14px;background:#667eea;color:#fff;border:none;border-radius:8px;font-size:16px;margin-top:20px;cursor:pointer;}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h2>宿舍生活习惯调研问卷</h2>
+    <form id="form">
+        <div class="q-item">
+            <p>1. 日常课程节奏</p>
+            <label><input type="radio" name="courseRhythm" value="A" required>课多繁忙</label>
+            <label><input type="radio" name="courseRhythm" value="B">作息适中</label>
+            <label><input type="radio" name="courseRhythm" value="C">空闲较多</label>
+        </div>
+        <div class="q-item">
+            <p>2. 日常入睡时间</p>
+            <label><input type="radio" name="sleepTime" value="A" required>22:30前</label>
+            <label><input type="radio" name="sleepTime" value="B">23:00左右</label>
+            <label><input type="radio" name="sleepTime" value="C">凌晨时段</label>
+        </div>
+        <div class="q-item">
+            <p>3. 日常起床习惯</p>
+            <label><input type="radio" name="getUpTime" value="A" required>早起</label>
+            <label><input type="radio" name="getUpTime" value="B">正常作息</label>
+            <label><input type="radio" name="getUpTime" value="C">偏向晚起</label>
+        </div>
+        <div class="q-item">
+            <p>4. 熬夜习惯</p>
+            <label><input type="radio" name="stayUpHabit" value="A" required>从不熬夜</label>
+            <label><input type="radio" name="stayUpHabit" value="B">偶尔熬夜</label>
+            <label><input type="radio" name="stayUpHabit" value="C">经常熬夜</label>
+        </div>
+        <div class="q-item">
+            <p>5. 睡眠深浅程度</p>
+            <label><input type="radio" name="sleepDepth" value="A" required>浅眠易醒</label>
+            <label><input type="radio" name="sleepDepth" value="B">睡眠正常</label>
+            <label><input type="radio" name="sleepDepth" value="C">深度睡眠</label>
+        </div>
+        <div class="q-item">
+            <p>6. 环境声音容忍度</p>
+            <label><input type="radio" name="soundTolerance" value="A" required>比较敏感</label>
+            <label><input type="radio" name="soundTolerance" value="B">一般包容</label>
+            <label><input type="radio" name="soundTolerance" value="C">完全包容</label>
+        </div>
+        <div class="q-item">
+            <p>7. 灯光环境容忍度</p>
+            <label><input type="radio" name="lightTolerance" value="A" required>光线敏感</label>
+            <label><input type="radio" name="lightTolerance" value="B">可以适应</label>
+            <label><input type="radio" name="lightTolerance" value="C">无特殊要求</label>
+        </div>
+        <div class="q-item">
+            <p>8. 个人卫生习惯</p>
+            <label><input type="radio" name="cleanLevel" value="A" required>整洁自律</label>
+            <label><input type="radio" name="cleanLevel" value="B">保持普通</label>
+            <label><input type="radio" name="cleanLevel" value="C">随性简约</label>
+        </div>
+        <div class="q-item">
+            <p>9. 宿舍卫生参与意愿</p>
+            <label><input type="radio" name="healthWilling" value="A" required>主动打扫</label>
+            <label><input type="radio" name="healthWilling" value="B">轮流值日</label>
+            <label><input type="radio" name="healthWilling" value="C">随缘即可</label>
+        </div>
+        <div class="q-item">
+            <p>10. 宿舍饮食习惯</p>
+            <label><input type="radio" name="dietHabit" value="A" required>不吃异味食物</label>
+            <label><input type="radio" name="dietHabit" value="B">偶尔零食</label>
+            <label><input type="radio" name="dietHabit" value="C">经常外卖夜宵</label>
+        </div>
+        <div class="q-item">
+            <p>11. 宿舍学习需求</p>
+            <label><input type="radio" name="studyNeed" value="A" required>经常自习</label>
+            <label><input type="radio" name="studyNeed" value="B">偶尔学习</label>
+            <label><input type="radio" name="studyNeed" value="C">宿舍纯娱乐</label>
+        </div>
+        <div class="q-item">
+            <p>12. 安静环境需求</p>
+            <label><input type="radio" name="aloneNeed" value="A" required>需要安静</label>
+            <label><input type="radio" name="aloneNeed" value="B">无所谓</label>
+            <label><input type="radio" name="aloneNeed" value="C">喜欢热闹</label>
+        </div>
+        <div class="q-item">
+            <p>13. 社交性格</p>
+            <label><input type="radio" name="socialType" value="A" required>内向安静</label>
+            <label><input type="radio" name="socialType" value="B">随和中庸</label>
+            <label><input type="radio" name="socialType" value="C">外向开朗</label>
+        </div>
+        <div class="q-item">
+            <p>14. 矛盾处理方式</p>
+            <label><input type="radio" name="conflictSolve" value="A" required>温和沟通</label>
+            <label><input type="radio" name="conflictSolve" value="B">互相包容</label>
+            <label><input type="radio" name="conflictSolve" value="C">互不打扰</label>
+        </div>
+        <div class="q-item">
+            <p>15. 住宿特殊需求</p>
+            <label><input type="radio" name="specialNeed" value="A" required>无特殊需求</label>
+            <label><input type="radio" name="specialNeed" value="B">有特殊需求</label>
+        </div>
+        <div class="q-item">
+            <p>16. 日常锻炼习惯</p>
+            <label><input type="radio" name="exerciseHabit" value="A" required>无锻炼习惯</label>
+            <label><input type="radio" name="exerciseHabit" value="B">规律锻炼</label>
+        </div>
+        <div class="q-item">
+            <p>17. 重视程度</p>
+            <label><input type="radio" name="priorityValue" value="A" required>对生活习惯非常重视</label>
+            <label><input type="radio" name="priorityValue" value="B">对寝室卫生非常重视</label>
+            <label><input type="radio" name="priorityValue" value="C">对学习氛围非常重视</label>
+            <label><input type="radio" name="priorityValue" value="D">对舍友性格非常重视</label>
+        </div>
+        <button type="submit">提交问卷</button>
+    </form>
+</div>
+
+<script>
+    // 记录进入页面时间，计算填写时长
+    const startTime = Date.now();
+    document.getElementById("form").addEventListener("submit",async e=>{
+        e.preventDefault();
+        // 计算秒数
+        const fillSecond = Math.floor((Date.now() - startTime) / 1000);
+        const formData = new FormData(form);
+        const obj = {};
+        formData.forEach((val,key)=>obj[key] = val);
+        obj.fillTime = fillSecond;
+
+        const res = await fetch("/api/questionnaire/submit",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(obj)
+        });
+        const data = await res.json();
+        alert(data.msg);
+        if(data.success){
+            location.href="/student-dashboard.html";
+        }
+    })
+</script>
+</body>
+</html>

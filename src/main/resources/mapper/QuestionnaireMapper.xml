@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.dormitory.mapper.QuestionnaireMapper">
+
+    <insert id="insertQuestionnaire">
+        insert into student_questionnaire
+        (student_id, course_rhythm, sleep_time, get_up_time, stay_up_habit,
+        sleep_depth, sound_tolerance, light_tolerance, clean_level, health_willing,
+        diet_habit, study_need, alone_need, social_type, conflict_solve,
+        special_need, exercise_habit, fill_time, is_valid)
+        values
+        (#{studentId}, #{courseRhythm}, #{sleepTime}, #{getUpTime}, #{stayUpHabit},
+        #{sleepDepth}, #{soundTolerance}, #{lightTolerance}, #{cleanLevel}, #{healthWilling},
+        #{dietHabit}, #{studyNeed}, #{aloneNeed}, #{socialType}, #{conflictSolve},
+        #{specialNeed}, #{exerciseHabit}, #{fillTime}, #{isValid})
+        ON DUPLICATE KEY UPDATE
+        course_rhythm = VALUES(course_rhythm),
+        sleep_time = VALUES(sleep_time),
+        get_up_time = VALUES(get_up_time),
+        stay_up_habit = VALUES(stay_up_habit),
+        sleep_depth = VALUES(sleep_depth),
+        sound_tolerance = VALUES(sound_tolerance),
+        light_tolerance = VALUES(light_tolerance),
+        clean_level = VALUES(clean_level),
+        health_willing = VALUES(health_willing),
+        diet_habit = VALUES(diet_habit),
+        study_need = VALUES(study_need),
+        alone_need = VALUES(alone_need),
+        social_type = VALUES(social_type),
+        conflict_solve = VALUES(conflict_solve),
+        special_need = VALUES(special_need),
+        exercise_habit = VALUES(exercise_habit),
+        fill_time = VALUES(fill_time),
+        is_valid = VALUES(is_valid)
+    </insert>
+
+    <select id="selectByStudentId" resultType="com.example.dormitory.entity.StudentQuestionnaire">
+        select * from student_questionnaire where student_id = #{studentId}
+    </select>
+
+    <select id="selectValidByClass" resultType="com.example.dormitory.entity.StudentQuestionnaire">
+        select sq.* from student_questionnaire sq
+        left join student s on sq.student_id = s.student_id
+        where s.college = #{college} and s.major = #{major}
+        and s.class_name = #{className} and sq.is_valid = 1
+    </select>
+
+    <!-- 新增：查询所有有效问卷 -->
+    <select id="selectAllValid" resultType="com.example.dormitory.entity.StudentQuestionnaire">
+        select sq.* from student_questionnaire sq
+        left join student s on sq.student_id = s.student_id
+        where sq.is_valid = 1
+    </select>
+
+</mapper>
